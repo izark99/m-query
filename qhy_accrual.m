@@ -1,5 +1,7 @@
 let
-    Wait = Function.InvokeAfter(() => true, #duration(0, 0, 15, 0)),
+    Number.RoundDown(Number.RandomBetween(10, 21)),
+    Sec = Number.RoundDown(Number.RandomBetween(0, 60)),
+    Wait = Function.InvokeAfter(() => true, #duration(0, 0, Min, Sec)),
     Source =  if Wait then Table.NestedJoin(#"Cost Code", {"Key"}, Unit, {"Key"}, "Unit", JoinKind.FullOuter) else null,
     #"Expanded Unit" = Table.ExpandTableColumn(Source, "Unit", #"Keep Column Form02", #"Keep Column Form02"),
     #"Added Budget Code" = Table.AddColumn(#"Expanded Unit", "Budget Code", each Record.FieldOrDefault(_,[Group], null), Text.Type),
