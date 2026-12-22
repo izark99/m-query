@@ -1,5 +1,5 @@
 let
-    Min = Number.RoundDown(Number.RandomBetween(12, 20)),
+    Min = Number.RoundDown(Number.RandomBetween(12, 100)),
     Sec = Number.RoundDown(Number.RandomBetween(0, 60)),
     Wait = Function.InvokeAfter(() => true, #duration(0, 0, Min, Sec)),
     Source =  if Wait then Table.NestedJoin(#"Cost Code", {"Key"}, Unit, {"Key"}, "Unit", JoinKind.FullOuter) else null,
